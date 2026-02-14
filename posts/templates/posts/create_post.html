@@ -1,0 +1,67 @@
+{% extends "django_gramm/base.html" %}
+{% load static %}
+{% block content %}
+<section class="create-post">
+    <header class="create-post__header">
+        <h1 class="create-post__title">New post</h1>
+        <p class="create-post__subtitle">Share something with your feed.</p>
+    </header>
+
+    <form class="create-post__form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="create-post__field">
+            <label class="create-post__label" for="{{ form.description.id_for_label }}">Description</label>
+            {{ form.description }}
+            {% for error in form.description.errors %}
+                <div class="create-post__error">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="create-post__field">
+            <label class="create-post__label" for="{{ form.tags.id_for_label }}">Tags</label>
+            {{ form.tags }}
+            {% for error in form.tags.errors %}
+                <div class="create-post__error">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="create-post__field">
+            <label class="create-post__label" for="{{ form.images.id_for_label }}">Images</label>
+            {{ form.images }}
+            {% for error in form.images.errors %}
+                <div class="create-post__error">{{ error }}</div>
+            {% endfor %}
+            <div class="create-post__hint">You can select multiple images.</div>
+            <div class="create-post__preview" id="image-preview"></div>
+        </div>
+
+        <div class="create-post__actions">
+            <button type="submit" class="create-post__btn create-post__btn--primary">Publish</button>
+            <a href="{% url 'feed:home' %}" class="create-post__btn create-post__btn--secondary">Cancel</a>
+        </div>
+    </form>
+    </section>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const input = document.querySelector("input[type='file']");
+                const previewContainer = document.getElementById("image-preview");
+
+                input.addEventListener("change", function () {
+                    previewContainer.innerHTML = "";
+
+                    const files = Array.from(input.files);
+
+                    files.forEach(file => {
+                        if (!file.type.startsWith("image/")) return;
+
+                        const img = document.createElement("img");
+                        img.src = URL.createObjectURL(file);
+                        img.classList.add("create-post__preview-img");
+
+                        previewContainer.appendChild(img);
+                    });
+                });
+            });
+    </script>
+{% endblock %}

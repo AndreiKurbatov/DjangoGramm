@@ -1,0 +1,40 @@
+.feed {
+    width: 100%;
+    min-height: calc(100vh - 64px);
+    background: #fafafa;
+    padding: 24px 0;
+}
+
+.feed__header {
+    max-width: 520px;
+    margin: 0 auto 16px;
+    padding: 0 16px;
+}
+
+.feed__title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111;
+}
+
+.feed__container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.feed__empty {
+    max-width: 520px;
+    margin: 64px auto;
+    padding: 32px 24px;
+    text-align: center;
+    background: #fff;
+    border: 1px dashed #ddd;
+    border-radius: 16px;
+    color: #666;
+}
+
+.feed__empty h2 {
+    margin-bottom: 8px;
+    color: #222;
+}

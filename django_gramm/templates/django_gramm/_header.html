@@ -1,0 +1,26 @@
+<header class="site-header">
+    <nav class="site-header__nav">
+
+        <a href="{% url 'feed:home' %}" class="site-header__logo">
+            DjangoGramm
+        </a>
+
+        <div class="site-header__right">
+            {% if user.is_authenticated %}
+                {% include "profiles/_profile_badge.html" %}
+
+                <form
+                        action="{% url 'logout' %}"
+                        method="post"
+                        class="logout-form"
+                >
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+            {% endif %}
+        </div>
+
+    </nav>
+</header>

@@ -1,0 +1,42 @@
+{% extends "django_gramm/base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="auth">
+
+    <div class="auth__card">
+        <h1 class="auth__title">Create account</h1>
+        <p class="auth__subtitle">Join DjangoGramm</p>
+
+        <form method="post" class="auth__form">
+            {% csrf_token %}
+
+            <div class="auth__field">
+                <label for="{{ form.email.id_for_label }}">Email</label>
+                {{ form.email }}
+                {% for error in form.email.errors %}
+                    <div class="auth__error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="auth__field">
+                <label for="{{ form.password.id_for_label }}">Password</label>
+                {{ form.password }}
+                {% for error in form.password.errors %}
+                    <div class="auth__error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="auth__btn auth__btn--primary">
+                Register
+            </button>
+        </form>
+
+        <div class="auth__footer">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </div>
+    </div>
+
+</section>
+{% endblock %}

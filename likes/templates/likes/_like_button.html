@@ -1,0 +1,24 @@
+<div class="like-button" data-like-root>
+  {% if user.is_authenticated %}
+    {% if post.is_liked %}
+      <form action="{% url 'likes:unlike' post.post_id %}" method="post" class="like-button__form" data-like-form>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit" class="like-button__btn" aria-label="Unlike" data-like-btn>
+          ❤️
+        </button>
+      </form>
+    {% else %}
+      <form action="{% url 'likes:like' post.post_id %}" method="post" class="like-button__form" data-like-form>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit" class="like-button__btn" aria-label="Like" data-like-btn>
+          ❤️
+        </button>
+      </form>
+    {% endif %}
+  {% else %}
+    <span class="like-button__btn like-button__btn--disabled" aria-hidden="true">❤️</span>
+  {% endif %}
+<span class="like-button__count">{{ post.likes }}</span>
+</div>

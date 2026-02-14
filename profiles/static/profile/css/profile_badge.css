@@ -1,0 +1,16 @@
+.profile-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #e6e6e6;
+    display: inline-flex;
+    background: #f3f3f3;
+}
+
+.profile-badge__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}

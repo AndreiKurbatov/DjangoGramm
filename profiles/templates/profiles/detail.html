@@ -1,0 +1,60 @@
+{% extends "django_gramm/base.html" %}
+
+{% block content %}
+    <section class="profile">
+
+        <header class="profile__header">
+            <div class="profile__avatar">
+                {% if profile.avatar %}
+                    <img
+                        src="{{ profile.avatar.url }}"
+                        alt="Avatar of {{ profile.user.first_name }}"
+                    >
+                {% else %}
+                    <div class="profile__avatar-fallback">
+                        {{ profile.user.username|first|upper }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="profile__info">
+                <div class="profile__top">
+                    <h2 class="profile__username">{{ profile.user.first_name }}</h2>
+                    {% if request.user.id == profile.user.id %}
+                        <a href="{% url 'posts:create_post' %}" class="profile__create-post-btn">
+                            + New post
+                        </a>
+                    {% endif %}
+                </div>
+
+                {% if profile.bio %}
+                    <p class="profile__bio">{{ profile.bio }}</p>
+                {% endif %}
+
+                <div class="profile__stats">
+                    <div class="profile__stat">
+                        <span class="profile__stat-value">{{ posts|length }}</span>
+                        <span class="profile__stat-label">post</span>
+                    </div>
+
+                    <div class="profile__stat">
+                        <span class="profile__stat-value">{{ total_likes }}</span>
+                        <span class="profile__stat-label">like</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="profile__posts">
+            {% for post in posts %}
+                {% include "posts/_post_card.html" with post=post is_owner_profile=is_owner_profile %}
+            {% empty %}
+                <div class="profile__empty">
+                    <h3>No posts</h3>
+                    <p>This user hasn't posted anything yet.</p>
+                </div>
+            {% endfor %}
+        </section>
+
+    </section>
+{% endblock %}

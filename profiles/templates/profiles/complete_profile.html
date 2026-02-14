@@ -1,0 +1,92 @@
+{% extends "django_gramm/base.html" %}
+{% load static %}
+
+{% block content %}
+    <section class="complete-profile">
+        <header class="complete-profile__header">
+            <h1 class="complete-profile__title">Complete your profile</h1>
+            <p class="complete-profile__subtitle">Add your name, bio and avatar.</p>
+        </header>
+
+        <form class="complete-profile__form" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="complete-profile__field">
+                <label class="complete-profile__label" for="{{ form.username.id_for_label }}">
+                    Username
+                </label>
+                {{ form.username }}
+                {% for error in form.username.errors %}
+                    <div class="complete-profile__error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="complete-profile__field">
+                <label class="complete-profile__label" for="{{ form.first_name.id_for_label }}">First name</label>
+                {{ form.first_name }}
+                {% for error in form.first_name.errors %}
+                    <div class="complete-profile__error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="complete-profile__field">
+                <label class="complete-profile__label" for="{{ form.last_name.id_for_label }}">Last name</label>
+                {{ form.last_name }}
+                {% for error in form.last_name.errors %}
+                    <div class="complete-profile__error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="complete-profile__field">
+                <label class="complete-profile__label" for="{{ form.bio.id_for_label }}">Bio</label>
+                {{ form.bio }}
+                {% for error in form.bio.errors %}
+                    <div class="complete-profile__error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="complete-profile__field">
+                <label class="complete-profile__label" for="{{ form.avatar.id_for_label }}">Avatar</label>
+                {{ form.avatar }}
+                <div class="complete-profile__avatar-preview" id="avatar-preview">
+                    {% if request.user.profile.avatar %}
+                        <img src="{{ request.user.profile.avatar.url }}" class="complete-profile__avatar-img">
+                    {% endif %}
+                </div>
+                {% for error in form.avatar.errors %}
+                    <div class="complete-profile__error">{{ error }}</div>
+                {% endfor %}
+                <div class="complete-profile__hint">Optional</div>
+            </div>
+
+            <div class="complete-profile__actions">
+                <button type="submit" class="complete-profile__btn complete-profile__btn--primary">
+                    Save
+                </button>
+                <a href="{% url 'feed:home' %}" class="complete-profile__btn complete-profile__btn--secondary">
+                    Skip
+                </a>
+            </div>
+        </form>
+    </section>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const input = document.querySelector("input[type='file']");
+            const previewContainer = document.getElementById("avatar-preview");
+
+            input.addEventListener("change", function () {
+                previewContainer.innerHTML = "";
+
+                const file = input.files[0];
+                if (!file || !file.type.startsWith("image/")) return;
+
+                const img = document.createElement("img");
+                img.src = URL.createObjectURL(file);
+                img.classList.add("complete-profile__avatar-img");
+
+                previewContainer.appendChild(img);
+            });
+        });
+    </script>
+
+{% endblock %}

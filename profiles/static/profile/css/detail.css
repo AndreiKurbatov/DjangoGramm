@@ -1,0 +1,122 @@
+.profile {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 18px 16px 32px;
+}
+
+.profile__header {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 18px;
+    align-items: center;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
+}
+
+.profile__avatar img {
+    width: 110px;
+    height: 110px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 1px solid #e6e6e6;
+    background: #f3f3f3;
+}
+
+.profile__avatar-fallback {
+    width: 110px;
+    height: 110px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-size: 42px;
+    font-weight: 900;
+    background: #f3f3f3;
+    border: 1px solid #e6e6e6;
+    color: #111;
+}
+
+.profile__username {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    color: #111;
+}
+
+.profile__bio {
+    margin: 8px 0 0;
+    color: #444;
+    line-height: 1.35;
+}
+
+.profile__stats {
+    margin-top: 12px;
+    display: flex;
+    gap: 18px;
+}
+
+.profile__stat {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    padding: 8px 10px;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    background: #fafafa;
+}
+
+.profile__stat-value {
+    font-weight: 900;
+    color: #111;
+}
+
+.profile__stat-label {
+    color: #666;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile__posts {
+    margin-top: 18px;
+    display: grid;
+    gap: 20px;
+}
+
+.profile__empty {
+    padding: 28px 16px;
+    text-align: center;
+    color: #666;
+    background: #fff;
+    border: 1px dashed #ddd;
+    border-radius: 16px;
+}
+
+.profile__top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile__create-post-btn {
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    border: 1px solid #dbdbdb;
+    background-color: #ffffff;
+    color: #262626;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.profile__create-post-btn:hover {
+    background-color: #fafafa;
+    border-color: #c7c7c7;
+}
+
+.profile__create-post-btn:active {
+    background-color: #f0f0f0;
+}

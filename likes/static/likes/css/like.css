@@ -1,0 +1,40 @@
+.like-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.like-button__count {
+    font-weight: 700;
+    font-size: 14px;
+    color: #111;
+}
+
+.like-button__form {
+    margin: 0;
+}
+
+.like-button__btn {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    padding: 6px 8px;
+    border-radius: 999px;
+    transition: transform 120ms ease;
+}
+
+.like-button__btn:hover {
+    background: #f4f4f4;
+}
+
+.like-button__btn--disabled {
+    opacity: 0.55;
+    cursor: default;
+    padding: 6px 8px;
+}
+
+.like-button.is-animating .like-button__btn {
+    transform: scale(1.25);
+}

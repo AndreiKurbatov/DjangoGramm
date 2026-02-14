@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="{% static 'posts/css/post_card.css' %}">
+    <link rel="stylesheet" href="{% static 'feed/css/feed.css' %}">
+    <link rel="stylesheet" href="{% static 'django_gramm/css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'profile/css/profile_badge.css' %}">
+    <link rel="stylesheet" href="{% static 'profile/css/detail.css' %}">
+    <link rel="stylesheet" href="{% static 'registrations/css/login.css' %}">
+    <link rel="stylesheet" href="{% static 'django_gramm/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'likes/css/like.css' %}">
+    <link rel="stylesheet" href="{% static 'posts/css/create_post.css' %}">
+    <link rel="stylesheet" href="{% static 'registrations/css/signup.css' %}">
+    <link rel="stylesheet" href="{% static 'profile/css/complete_profile.css' %}">
+    <script src="{% static 'likes/js/like.js' %}" defer></script>
+    <title>The base page</title>
+</head>
+
+<body>
+    {% if messages %}
+        <div class="messages" id="flash-messages">
+            {% for message in messages %}
+                <div class="message message--{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% include "django_gramm/_header.html" %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const messages = document.getElementById("flash-messages");
+
+            if (messages) {
+                setTimeout(() => {
+                    messages.classList.add("hide");
+
+                    setTimeout(() => {
+                        messages.remove();
+                    }, 400);
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>

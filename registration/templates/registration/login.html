@@ -1,0 +1,48 @@
+{% extends "django_gramm/base.html" %}
+{% load static %}
+
+{% block content %}
+    <section class="auth">
+        <div class="auth__card">
+
+            <header class="auth__header">
+                <h1 class="auth__title">Login</h1>
+                <p class="auth__subtitle">Log in to DjangoGramm to view the feed.</p>
+            </header>
+
+            {% if form.errors %}
+                <div class="auth__alert" role="alert">
+                    Incorrect email/username or password.
+                </div>
+            {% endif %}
+
+            <form method="post" class="auth__form" novalidate>
+                {% csrf_token %}
+
+                <div class="auth__field">
+                    {{ form.username.label_tag }}
+                    {{ form.username }}
+                </div>
+
+                <div class="auth__field">
+                    {{ form.password.label_tag }}
+                    {{ form.password }}
+                </div>
+
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
+
+                <button type="submit" class="btn btn--primary auth__submit">Enter</button>
+            </form>
+
+            <footer class="auth__footer">
+                <p class="auth__hint">
+                    Don't have an account?
+                   <a href="{% url 'registration:signup' %}">Register</a>
+                </p>
+            </footer>
+
+        </div>
+    </section>
+{% endblock %}

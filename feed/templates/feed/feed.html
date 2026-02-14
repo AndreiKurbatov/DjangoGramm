@@ -1,0 +1,22 @@
+{% extends "django_gramm/base.html" %}
+
+{% block content %}
+  <section class="feed">
+
+    <header class="feed__header">
+      <h1 class="feed__title">Feed</h1>
+    </header>
+
+    <div class="feed__container">
+      {% for post in posts %}
+        {% include "posts/_post_card.html" with post=post %}
+      {% empty %}
+        <div class="feed__empty">
+          <h2>Still nothing here</h2>
+          <p>Follow someone or create your first post.</p>
+        </div>
+      {% endfor %}
+    </div>
+
+  </section>
+{% endblock %}

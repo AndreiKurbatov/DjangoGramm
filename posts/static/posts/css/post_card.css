@@ -1,0 +1,167 @@
+.post-card {
+    width: 520px;
+    margin: 16px auto;
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.post-card__header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.post-card__author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.post-card__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    object-fit: cover;
+    background: #f1f1f1;
+    border: 1px solid #e6e6e6;
+}
+
+.post-card__username {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.post-card__images {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0;
+    background: #000;
+}
+
+.post-card__image {
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    background: #000;
+}
+
+.post-card__image-empty {
+    width: 100%;
+    padding: 48px 16px;
+    color: #888;
+    text-align: center;
+    background: #fafafa;
+}
+
+.post-card__meta {
+    padding: 12px 14px 14px;
+}
+
+.post-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.post-card__likes-count {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.post-card__description {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 1.35;
+    color: #111;
+}
+
+.post-card__tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 10px 0 0;
+}
+
+.post-card__tag {
+    font-size: 13px;
+    color: #2b5db7;
+    background: #eef4ff;
+    border: 1px solid #dbe8ff;
+    padding: 4px 8px;
+    border-radius: 999px;
+}
+
+
+.post-card__owner-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.post-card__btn {
+    border: 1px solid #dbdbdb;
+    background: #fff;
+    color: #262626;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.post-card__btn--secondary:hover {
+    background: #fafafa;
+}
+
+.post-card__btn--danger {
+    border-color: #f1b5b5;
+    color: #b02a37;
+}
+
+.post-card__btn--danger:hover {
+    background: #fdecea;
+}
+
+.post-card__add-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.post-card__add-tags-input {
+    flex: 1;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+}
+
+.post-card__avatar-fallback {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: #e9ecef;
+    color: #333;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e6e6e6;
+}
+
+.post-card__author--disabled {
+    cursor: default;
+}

@@ -1,0 +1,94 @@
+<article class="post-card">
+
+    <header class="post-card__header">
+        {% if request.user.is_authenticated %}
+            <a href="{% url 'profiles:detail' post.user.id %}" class="post-card__author">
+        {% else %}
+            <div class="post-card__author post-card__author--disabled">
+        {% endif %}
+
+        {% if request.user.is_authenticated and post.user.profile.avatar %}
+            <img
+                    src="{{ post.user.profile.avatar.url }}"
+                    alt="Avatar of {{ post.user.first_name }}"
+                    class="post-card__avatar"
+                    loading="lazy"
+            >
+        {% else %}
+            <div class="post-card__avatar-fallback">
+                {{ post.user.first_name|first|upper }}
+            </div>
+        {% endif %}
+
+        <span class="post-card__username">
+            {{ post.user.first_name }}
+        </span>
+
+        {% if request.user.is_authenticated %}
+            </a>
+        {% else %}
+            </div>
+        {% endif %}
+
+        {% if request.user.is_authenticated and is_owner_profile %}
+            <div class="post-card__owner-actions">
+                <form method="post" action="{% url 'posts:delete' post.post_id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="post-card__btn post-card__btn--danger">
+                        Delete
+                    </button>
+                </form>
+            </div>
+        {% endif %}
+    </header>
+
+    <section class="post-card__images" aria-label="Image of post">
+        {% for image in post.images.all %}
+            <img
+                    src="{{ image.post_image_ref.url }}"
+                    alt="Images of post of {{ post.user.first_name }}"
+                    class="post-card__image"
+                    loading="lazy"
+            >
+        {% empty %}
+            <div class="post-card__image-empty">No image</div>
+        {% endfor %}
+    </section>
+
+    <section class="post-card__meta">
+        <div class="post-card__actions">
+            {% include "likes/_like_button.html" with post=post %}
+        </div>
+
+        {% if post.description %}
+            <p class="post-card__description">
+                <strong>{{ post.user.first_name }}</strong>
+                {{ post.description }}
+            </p>
+        {% endif %}
+
+        {% if post.tags.exists %}
+            <ul class="post-card__tags" aria-label="Tag">
+                {% for tag in post.tags.all %}
+                    <li class="post-card__tag">#{{ tag.name }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if request.user.is_authenticated and is_owner_profile %}
+            <form method="post" action="{% url 'tags:add_tags' post.post_id %}" class="post-card__add-tags">
+                {% csrf_token %}
+                <input
+                        type="text"
+                        name="tags"
+                        class="post-card__add-tags-input"
+                        placeholder="Add tags: coffee, django..."
+                >
+                <button type="submit" class="post-card__btn post-card__btn--secondary">
+                    Add tags
+                </button>
+            </form>
+        {% endif %}
+    </section>
+
+</article>

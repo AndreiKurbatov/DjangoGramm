@@ -1,0 +1,9 @@
+<a href="{% url 'profiles:detail' user.id %}" class="profile-badge" aria-label="Open profile">
+    {% if user.profile.avatar %}
+        <img src="{{ user.profile.avatar.url }}" alt="Avatar" class="profile-badge__img">
+    {% else %}
+        <div class="profile-badge__fallback">
+            {{ user.username|first|upper }}
+        </div>
+    {% endif %}
+</a>
